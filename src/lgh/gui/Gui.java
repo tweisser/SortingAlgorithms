@@ -8,6 +8,8 @@ import java.awt.GraphicsDevice;
 import java.awt.GraphicsEnvironment;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
+
+import lgh.Settings.GUISettings;
 public class Gui extends JFrame {
     public Gui(){
         GraphicsDevice gd = GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice();
@@ -15,7 +17,9 @@ public class Gui extends JFrame {
         JPanel sideScreen = new SideScreen();
 
         setUndecorated(false); 
-        setSize(800, 450);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setBackground(GUISettings.SCREEN_BACKGROUND);
+        setSize(GUISettings.SCREEN_SIZE);
         setLayout(new BorderLayout()); 
         add(mainScreen, BorderLayout.CENTER); 
         add(sideScreen, BorderLayout.WEST);

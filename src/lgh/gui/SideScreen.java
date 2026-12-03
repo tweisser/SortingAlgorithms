@@ -1,15 +1,18 @@
 package lgh.gui; 
 
-import java.awt.Dimension;
-
+import javax.swing.JButton;
 import javax.swing.JPanel;
 
-public class SideScreen extends JPanel {
-    private Dimension d = new Dimension(150,450); 
+import lgh.Settings.GUISettings;
 
+public class SideScreen extends JPanel {
+    private JButton start = new JButton("Start"); 
 
     public SideScreen(){
-        setBackground(java.awt.Color.decode("#15cbb9"));
-        setPreferredSize(d);
+        start.setPreferredSize(GUISettings.BUTTON_START_SIZE);
+        setBackground(GUISettings.SIDE_SCREEN_BACKGROUND);
+        setPreferredSize(GUISettings.SIDE_SCREEN_SIZE);
+        add(start); 
+
     }
 }

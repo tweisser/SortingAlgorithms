@@ -7,16 +7,16 @@ import javax.swing.BoxLayout;
 import javax.swing.JPanel;
 
 import lgh.gui.bardiagram.BarDiagram;
+import lgh.Settings.GUISettings;
 
 public class MainScreen extends JPanel {
 
     private BarDiagram diagram = new BarDiagram(); 
-    private Dimension d = new Dimension(650,450); 
     
     public MainScreen(){
-        setBackground(java.awt.Color.GREEN);
+        setBackground(GUISettings.MAIN_SCREEN_BACKGROUND);
         setLayout(new BorderLayout());
-        setPreferredSize(d);
+        setPreferredSize(GUISettings.MAIN_SCREEN_SIZE);
         this.add(diagram,BorderLayout.CENTER); 
         
     }
