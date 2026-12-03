@@ -10,8 +10,6 @@ public class CompareEvent extends SortEvent{
     this.inorder = good; }
 
     public DataSet apply(DataSet data){
-  return data;
-}
-
-
+      return data;
+    }
 }
