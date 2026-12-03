@@ -1,18 +1,8 @@
 package lgh.gui; 
 
-import java.awt.Event;
-
 import javax.swing.JButton;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
-
 import lgh.Settings.GUISettings;
-import lgh.model.DataSet;
-import lgh.playback.EventPlayer;
-import lgh.playback.EventRecorder;
-import lgh.algorithms.SortingAlgorithm;
-import lgh.events.CompareEvent;
-import lgh.events.SortEvent;
 
 public class SideScreen extends JPanel {
     private JButton start = new JButton("Start"); 

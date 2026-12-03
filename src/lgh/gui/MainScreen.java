@@ -1,24 +1,21 @@
 package lgh.gui; 
 
-import java.awt.BorderLayout;
 import java.awt.Dimension;
-
-import javax.swing.BoxLayout;
 import javax.swing.JPanel;
-
 import lgh.gui.bardiagram.BarDiagram;
-import lgh.Settings.GUISettings;
 
 public class MainScreen extends JPanel {
-
-    private BarDiagram diagram = new BarDiagram(); 
+    public MainScreen(Gui gui){
+        int x = (gui.getx()/10)*9;
+        int y = gui.gety();
+        setPreferredSize(new Dimension(x, y));
+        setBackground(java.awt.Color.WHITE);
+        setVisible(true);
+        BarDiagram b = new BarDiagram(gui.getx(), gui.gety());
+        add(b);
+        revalidate();
+        repaint();
     
-    public MainScreen(){
-        setBackground(GUISettings.MAIN_SCREEN_BACKGROUND);
-        setLayout(new BorderLayout());
-        setPreferredSize(GUISettings.MAIN_SCREEN_SIZE);
-        this.add(diagram,BorderLayout.CENTER); 
-        
     }
 
 

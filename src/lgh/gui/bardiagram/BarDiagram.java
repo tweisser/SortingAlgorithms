@@ -1,45 +1,42 @@
 package lgh.gui.bardiagram;
 
-import java.awt.Color;
+import java.awt.BasicStroke;
+import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
-
-import javax.swing.BoxLayout;
 import javax.swing.JPanel;
-
-import lgh.model.DataSet;
+import lgh.Settings.GUISettings;
 
 public class BarDiagram extends JPanel{
-    private int nBars; 
-    private int totalHeight = 400; 
-    private int totalWidth; 
-    private DataSet data = new DataSet(); 
-    private int startingX = 0; 
-    private int startingY = 500;
+    private int size;
+    private Bar[] bars;
 
-    
-    public BarDiagram(){}; 
+    public BarDiagram(int screenx, int screeny){
+        int[] values = {1, 2, 3, 4, 5}; // MANATEE!! Hier values aus anderem bereich importieren
+        this.size = values.length;
+        bars = new Bar[size];
+        int top = 0;
+        for(int i: values){
+            if(i>top){
+                top = i;
+            }
+        }
+        for(int i = 0; i<size; i++){
+            bars[i] = new Bar(values[i], size, screenx, screeny, top, i);
+        }
 
-    @Override
-    protected void paintComponent(Graphics g) {
-        super.paintComponent(g);
-        Graphics2D g2 = (Graphics2D) g; 
-        g2.setColor(Color.BLACK); 
-        int height = 0;
-        //for (int i=0; i<data.getLength(); i++){
-           // g2.fillRect(20*i, 100, data.get(i)*40, 20); 
-
-        //}
+        setPreferredSize(new Dimension(GUISettings.MAIN_SCREEN_WIDTH,GUISettings.MAIN_SCREEN_HEIGHT));        setVisible(true);
+        revalidate();
+        repaint();
     }
-
-    public void paintBars(){
-        int height = 0;
-        for (int i=0; i<data.getLength(); i++){
-            g2.fillRect(30*i, 100, 20, data.get(i)*40); 
-
+    @Override
+    protected void paintComponent(Graphics g) { //Das am besten alles zu Bar rüber
+        super.paintComponent(g);
+        Graphics2D g2 = (Graphics2D) g;
+        g2.setStroke(new BasicStroke(1));
+        for(Bar b: bars){
+            g2.setColor(b.color);
+            g2.fillRect(b.nwx, b.nwy, b.width, b.height);
         }
     }
-
-
-
 }
