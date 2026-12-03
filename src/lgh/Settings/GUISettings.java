@@ -1,7 +1,7 @@
 package lgh.Settings;
 
-import java.awt.Dimension;
-import java.awt.Color; 
+import java.awt.Color;
+import java.awt.Dimension; 
 
 
 public class GUISettings {
@@ -12,17 +12,17 @@ public class GUISettings {
      */
 
     public static final int SCREEN_WIDTH = 800;
-    public static final int SCREEN_HEIGHT = 450;
+    public static final int SCREEN_HEIGHT = 500;
     public static final Dimension SCREEN_SIZE = new Dimension(SCREEN_WIDTH, SCREEN_HEIGHT);
     public static final Color SCREEN_BACKGROUND = Color.decode("000000");
 
-    public static final int SIDE_SCREEN_WIDTH = 150;
-    public static final int SIDE_SCREEN_HEIGHT = 450;
+    public static final int SIDE_SCREEN_WIDTH = (int) ((int) (SCREEN_WIDTH/10)*1.5);
+    public static final int SIDE_SCREEN_HEIGHT = SCREEN_HEIGHT;
     public static final Dimension SIDE_SCREEN_SIZE = new Dimension(SIDE_SCREEN_WIDTH, SIDE_SCREEN_HEIGHT);
     public static final Color SIDE_SCREEN_BACKGROUND = Color.decode("#a23b54");
 
-    public static final int MAIN_SCREEN_WIDTH = 650; 
-    public static final int MAIN_SCREEN_HEIGHT = 450;
+    public static final int MAIN_SCREEN_WIDTH = (int) ((int) (SCREEN_WIDTH/10)*8.5); 
+    public static final int MAIN_SCREEN_HEIGHT = SCREEN_HEIGHT;
     public static final Dimension MAIN_SCREEN_SIZE = new Dimension(MAIN_SCREEN_WIDTH, MAIN_SCREEN_HEIGHT);
     public static final Color MAIN_SCREEN_BACKGROUND = Color.decode("#e9dccb");
 
