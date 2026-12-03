@@ -6,7 +6,10 @@ public class DataSet {
     private int length = 10;
     private String name;
     
-
+    public DataSet() {
+        this.name = "Testset";
+    }
+    
     public DataSet(int[] data, String name) {
 
         if (data != null) {
