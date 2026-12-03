@@ -8,8 +8,6 @@ public abstract class SortingAlgorithm {
   protected DataSet data; 
   protected EventRecorder recorder = new EventRecorder();
 
-  public EventRecorder sort(DataSet data) {
-    return null;
-  }
+  public abstract EventRecorder sort(DataSet data);
 
 } 

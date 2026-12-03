@@ -15,5 +15,8 @@ public class EventRecorder {
   public SortEvent get(int position){
     return events.get(position); 
   }
-
+  
+  public ArrayList<SortEvent> getEvents() {
+    return events;
+  }
 }
