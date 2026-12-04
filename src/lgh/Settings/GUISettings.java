@@ -11,6 +11,8 @@ public class GUISettings {
      * 
      */
 
+    public static int colorScheme = 0;
+
     public static final int SCREEN_WIDTH = 800;
     public static final int SCREEN_HEIGHT = 500;
     public static final Dimension SCREEN_SIZE = new Dimension(SCREEN_WIDTH, SCREEN_HEIGHT);
@@ -42,6 +44,25 @@ public class GUISettings {
     public static final int BUTTON_START_WIDTH = 30;
     public static final int BUTTON_START_HEIGHT = 100; 
     public static final Dimension BUTTON_START_SIZE = new Dimension(BUTTON_START_HEIGHT, BUTTON_START_WIDTH);
+
+    public static Color getColor(int i, int colorScheme){
+
+        switch (colorScheme) {
+            case 0:
+                switch (i%3) {
+                    case 0: return new Color(0, 20, 110);
+                    case 1: return new Color(0, 100, 105);
+                    case 2: return new Color(95, 0, 95);
+                }
+            default:
+                switch (i%3) {
+                    case 0: return new Color(0, 0, 255);
+                    case 1: return new Color(0, 255, 0);
+                    case 2: return new Color(255, 0, 0);
+                }
+        }
+        return null;
+    }
 
     
 

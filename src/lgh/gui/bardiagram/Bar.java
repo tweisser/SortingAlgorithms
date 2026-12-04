@@ -1,7 +1,7 @@
 package lgh.gui.bardiagram;
 import java.awt.Color;
 import javax.swing.JComponent;
-import lgh.gui.ColorManager;
+import lgh.Settings.GUISettings;
 
 public class Bar extends JComponent{
     public int height; 
@@ -13,7 +13,7 @@ public class Bar extends JComponent{
 
     public Bar(int value, int total, int screenx, int screeny, int top, int i){ //total = wie viele bars es gibt; screenx / screeny = maße des bildschirms !MANATEE kann später durch dimension ersetzt werden
         this.value = value;
-        color = ColorManager.getColor(i);
+        color = GUISettings.getColor(i, GUISettings.colorScheme);
         setDimensions(value, total, screenx, screeny, top, i);
     }
 

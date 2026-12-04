@@ -28,5 +28,8 @@ public class Gui extends JFrame {
     public int gety(){
         return y;
     }
+    public static void main(String[] args) {
+        Gui gui = new Gui();
+    }
 
 }
