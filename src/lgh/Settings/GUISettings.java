@@ -27,7 +27,10 @@ public class GUISettings {
     public static final int MAIN_SCREEN_HEIGHT = SCREEN_HEIGHT;
     public static final Dimension MAIN_SCREEN_SIZE = new Dimension(MAIN_SCREEN_WIDTH, MAIN_SCREEN_HEIGHT);
     public static final Color MAIN_SCREEN_BACKGROUND = Color.decode("#e9dccb");
-
+    public static final int BAR_DIAGRAM_WIDTH = MAIN_SCREEN_HEIGHT; 
+    public static final int BAR_DIAGRAM_HEIGHT = SCREEN_HEIGHT;
+    public static final Dimension BAR_DIAGRAM_SIZE = new Dimension(MAIN_SCREEN_WIDTH, MAIN_SCREEN_HEIGHT);
+    public static final Color BAR_DIAGRAM_COLOR = Color.decode("#e9dccb");
     // Font settings
 
     // Color composition
@@ -38,7 +41,7 @@ public class GUISettings {
 
     // Default constructor (private to prevent instantiation)
     private GUISettings() {}; 
-
+    public static final double MARGIN = 0.95;
 
     // Button settings
     public static final int BUTTON_START_WIDTH = 30;
@@ -64,7 +67,6 @@ public class GUISettings {
         return null;
     }
 
-    public static final double MARGIN = 0.95;
 
     
 

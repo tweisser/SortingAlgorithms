@@ -44,4 +44,13 @@ public class DataSet {
     public int getLength(){
         return length;
     }
+    public void print(){
+        for (int i: data) {
+            System.out.print(i);
+        }
+    }
+    public void println(){
+        print();
+        System.out.println("");
+    }
 }

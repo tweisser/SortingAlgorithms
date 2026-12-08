@@ -1,6 +1,5 @@
 package lgh.events;
 import lgh.model.DataSet;
-import lgh.events.CompareEvent;
 
 public class MoveEvent extends SortEvent{
     int i;
