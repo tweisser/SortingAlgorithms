@@ -1,8 +1,5 @@
 package lgh.playback;
 
-import java.util.ArrayList;
-
-import lgh.events.CompareEvent;
 import lgh.events.SortEvent;
 import lgh.model.DataSet;
 
@@ -15,14 +12,15 @@ public class EventPlayer{
     public EventRecorder recorder = new EventRecorder(); 
     public DataSet data = new DataSet(); 
 
-    public EventPlayer(EventRecorder events){
+    public EventPlayer(EventRecorder events, int stepcount, int speed){
         this.recorder = events; 
-    }; 
-
-    public DataSet next(){
-        SortEvent event = recorder.get(position); 
-        data = event.apply(data.clone()); 
-        position++;
-        return data;
+        
     }
-}
+
+    public DataSet next(int speed, int stepcount){
+        for(int i = 1; i<= stepcount; i++){
+        SortEvent event = recorder.get(position); 
+        data = event.apply(data.clone());}
+        try{Thread.sleep(1000/speed);} catch (InterruptedException e){Thread.currentThread().interrupt();
+        }
+        return data;}}
