@@ -7,8 +7,7 @@ public class Bubblesort extends SortingAlgorithm{
     public Bubblesort(DataSet data){
         this.data = data.clone(); 
     }    
-    public EventRecorder sort(DataSet newData) {
-        this.data = newData.clone();
+    public EventRecorder sort() {
         int n = data.getLength();
         for (int i = 0; i < n-1; i++){
             for (int j = 0; j < n-i-1; j++){

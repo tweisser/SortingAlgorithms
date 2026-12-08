@@ -4,7 +4,9 @@ import lgh.playback.EventRecorder;
 
 public class Mergesort extends SortingAlgorithm{
 
-    public EventRecorder sort(DataSet data){
-        return recorder;
+    public EventRecorder sort() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'sort'");
     }
+
 } 
