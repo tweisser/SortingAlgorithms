@@ -7,7 +7,8 @@ public class Insertionsort extends SortingAlgorithm{
     public Insertionsort(DataSet data){
         this.data = data.clone(); 
     }    
-public EventRecorder sort() {      
+    @Override 
+    public EventRecorder sort() {      
         int n = data.getLength();   
         for (int i = 1; i <= n; i++){
         for (int j = i; j>=0; j--){
