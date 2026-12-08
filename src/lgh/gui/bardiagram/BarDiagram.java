@@ -28,7 +28,9 @@ public class BarDiagram extends JPanel{
             bars[i] = new Bar(values[i], size, screenx, screeny, top, i);
         }
 
-        setPreferredSize(new Dimension(GUISettings.MAIN_SCREEN_WIDTH,GUISettings.MAIN_SCREEN_HEIGHT));        setVisible(true);
+        setPreferredSize(new Dimension(GUISettings.BAR_DIAGRAM_WIDTH,GUISettings.BAR_DIAGRAM_HEIGHT));        
+        setBackground(GUISettings.BAR_DIAGRAM_COLOR);
+        setVisible(true);
         revalidate();
         repaint();
     }
