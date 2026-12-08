@@ -19,10 +19,15 @@ public class Bar extends JComponent{
 
     private void setDimensions(int value, int total, int screenx, int screeny, int top, int i) {
         width = (screenx/total);
-        System.out.println(screenx);
-        height = ((screeny - (screeny/20))/top)*value;
+        double a = screeny;
+        a /= top;
+        a *= GUISettings.MARGIN;
+        a*= value;
+        System.out.println(a);
+        height = (int) a; //((screeny - (screeny/20))/top)*value;
         nwx = i*width;
         nwy = screeny-height;
+        //System.out.println(value + " " + total + " " + screenx + " " +  screeny + " " + top + " " + i);
     }
 
 }

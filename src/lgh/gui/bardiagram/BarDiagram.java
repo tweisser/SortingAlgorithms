@@ -6,13 +6,15 @@ import java.awt.Graphics;
 import java.awt.Graphics2D;
 import javax.swing.JPanel;
 import lgh.Settings.GUISettings;
+import lgh.model.DataSet;
 
 public class BarDiagram extends JPanel{
     private int size;
     private Bar[] bars;
 
     public BarDiagram(int screenx, int screeny){
-        int[] values = {1, 2, 3, 4, 5}; // MANATEE!! Hier values aus anderem bereich importieren
+        DataSet data = new DataSet();
+        int[] values = data.getData();
         this.size = values.length;
         bars = new Bar[size];
         int top = 0;
@@ -21,6 +23,7 @@ public class BarDiagram extends JPanel{
                 top = i;
             }
         }
+        String s = Integer.toString(top);
         for(int i = 0; i<size; i++){
             bars[i] = new Bar(values[i], size, screenx, screeny, top, i);
         }
@@ -38,5 +41,6 @@ public class BarDiagram extends JPanel{
             g2.setColor(b.color);
             g2.fillRect(b.nwx, b.nwy, b.width, b.height);
         }
+
     }
 }

@@ -64,6 +64,8 @@ public class GUISettings {
         return null;
     }
 
+    public static final double MARGIN = 0.95;
+
     
 
 }
