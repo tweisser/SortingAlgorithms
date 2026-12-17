@@ -1,5 +1,4 @@
 package lgh.playback;
-import.lgh.events.CompareEvent;
 import lgh.events.CompareEvent;
 import lgh.events.SortEvent;
 import lgh.model.DataSet;
