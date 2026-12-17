@@ -10,7 +10,7 @@ import lgh.model.Model;
 public class MainScreen extends JPanel {
     BarDiagram barDiagram;
     public MainScreen(Model model){
-        setPreferredSize(new Dimension(GUISettings.MAIN_SCREEN_WIDTH, GUISettings.BAR_DIAGRAM_WIDTH));
+        setPreferredSize(MAIN_SCREEN_SIZE);
         setBackground(java.awt.Color.WHITE);
         setVisible(true);
 

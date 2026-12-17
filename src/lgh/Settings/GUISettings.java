@@ -24,7 +24,7 @@ public class GUISettings {
     public static final Color SIDE_SCREEN_BACKGROUND = Color.decode("#a23b54");
 
     public static final int MAIN_SCREEN_WIDTH = (int) (SCREEN_WIDTH*0.85); 
-    public static final int MAIN_SCREEN_HEIGHT = SCREEN_HEIGHT;
+    public static final int MAIN_SCREEN_HEIGHT = (int) (SCREEN_HEIGHT*0.85);
     public static final Dimension MAIN_SCREEN_SIZE = new Dimension(MAIN_SCREEN_WIDTH, MAIN_SCREEN_HEIGHT);
     public static final Color MAIN_SCREEN_BACKGROUND = Color.decode("#e9dccb");
     public static final int BAR_DIAGRAM_WIDTH = (int) (MAIN_SCREEN_WIDTH*0.85); 
