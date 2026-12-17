@@ -1,33 +1,40 @@
 package lgh.gui.bardiagram;
+import java.awt.BasicStroke;
 import java.awt.Color;
-import javax.swing.JComponent;
+import java.awt.Graphics2D;
+
 import lgh.Settings.GUISettings;
 
-public class Bar extends JComponent{
-    public int height; 
+public class Bar {
     private int value;
     public int width;
+    public int height; 
     public int nwx;
     public int nwy;
     public Color color;
 
-    public Bar(int value, int total, int screenx, int screeny, int top, int i){ //total = wie viele bars es gibt; screenx / screeny = maße des bildschirms !MANATEE kann später durch dimension ersetzt werden
+    public Bar(int value, int width, int top, int i){ 
+        //total = wie viele bars es gibt;
+        //top = maximum der Werte
         this.value = value;
-        color = GUISettings.getColor(i, GUISettings.colorScheme);
-        setDimensions(value, total, screenx, screeny, top, i);
+        this.width = width;
+        calcHeight(top);
+        calcPos(i);
+        color = GUISettings.getColor(i, GUISettings.colorScheme); 
     }
 
-    private void setDimensions(int value, int total, int screenx, int screeny, int top, int i) {
-        width = (screenx/total);
-        double a = screeny;
-        a /= top;
-        a *= GUISettings.MARGIN;
-        a*= value;
-        System.out.println(a);
-        height = (int) a; //((screeny - (screeny/20))/top)*value;
+    private void calcHeight(int top){
+        height = (int) (GUISettings.BAR_DIAGRAM_HEIGHT*value/top);
+    }
+
+    private void calcPos(int i){
         nwx = i*width;
-        nwy = screeny-height;
-        //System.out.println(value + " " + total + " " + screenx + " " +  screeny + " " + top + " " + i);
+        nwy = GUISettings.BAR_DIAGRAM_HEIGHT-height;
     }
 
+    public void draw(Graphics2D g2){
+        g2.setStroke(new BasicStroke(1)); //set stroke width in Settings
+        g2.setColor(color);
+        g2.fillRect(nwx, nwy, width, height);
+    }
 }

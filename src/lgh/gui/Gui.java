@@ -1,33 +1,31 @@
 package lgh.gui;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
-import java.awt.GraphicsDevice;
-import java.awt.GraphicsEnvironment;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import lgh.Settings.GUISettings;
+import lgh.model.DataSet;
+import lgh.model.Model;
 public class Gui extends JFrame {
-    private static int x = GUISettings.SCREEN_WIDTH;
-    private static int y = GUISettings.SCREEN_HEIGHT;
+    Model model; 
+    JPanel mainScreen;
+    JPanel sideScreen;
+
     public Gui(){
-        GraphicsDevice gd = GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice();
-        JPanel mainScreen = new MainScreen(this);
-        JPanel sideScreen = new SideScreen();
+        model = new Model(new DataSet()); 
+        mainScreen = new MainScreen(model);
+        sideScreen = new SideScreen();
+
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setUndecorated(false); 
-        setSize(new Dimension(x, y));
+        setSize(new Dimension(GUISettings.SCREEN_WIDTH,GUISettings.SCREEN_HEIGHT));
         setLayout(new BorderLayout()); 
         add(mainScreen, BorderLayout.CENTER); 
         add(sideScreen, BorderLayout.WEST);
+        setResizable(false);
         setVisible(true); 
     }
 
-    public int getx(){
-        return x;
-    }
-    public int gety(){
-        return y;
-    }
     public static void main(String[] args) {
         Gui gui = new Gui();
     }

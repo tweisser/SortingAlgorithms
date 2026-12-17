@@ -2,22 +2,24 @@ package lgh.model;
 
 public class DataSet {
 
-    private int[] data = {0, 1, 2, 3, 9, 5, 6, 7, 8, 9, 900};
-    private int length = 10;
+    private int[] data;
+    private int length;
+    private int max;
     private String name;
     
-    public DataSet() {
-        this.name = "Testset";
-    }
     
     public DataSet(int[] data, String name) {
-
-        if (data != null) {
-            this.data = data;
-            this.length = data.length;
-        }
+        this.data = data;
         this.name = name;
+        init();
     }
+    
+    public DataSet() {
+        this.data = new int[] {0, 1, 2, 3, 9, 5, 6, 7, 8, 9, 10};
+        this.name = "Testset";
+        init();
+    }
+
     public void swap(int i, int j) {
         int temporar = data[j];
         data[j] = data[i];
@@ -53,4 +55,19 @@ public class DataSet {
         print();
         System.out.println("");
     }
+
+    public int getMax(){
+        return max;
+    }
+
+    private void init() {
+        length = data.length;
+        max = 0;
+        for (int i = 0; i< length; i++) {
+            if (data[i]>max) {
+                max = data[i];
+            }
+        }
+    }
+
 }

@@ -9,23 +9,15 @@ import lgh.Settings.GUISettings;
 import lgh.model.DataSet;
 
 public class BarDiagram extends JPanel{
-    private int size;
+    private int barWidth;
     private Bar[] bars;
 
-    public BarDiagram(int screenx, int screeny){
-        DataSet data = new DataSet();
-        int[] values = data.getData();
-        this.size = values.length;
-        bars = new Bar[size];
-        int top = 0;
-        for(int i: values){
-            if(i>top){
-                top = i;
-            }
-        }
-        String s = Integer.toString(top);
-        for(int i = 0; i<size; i++){
-            bars[i] = new Bar(values[i], size, screenx, screeny, top, i);
+    public BarDiagram(DataSet dataSet){
+        bars = new Bar[dataSet.getLength()];
+        barWidth = GUISettings.BAR_DIAGRAM_WIDTH / dataSet.getLength();
+
+        for(int i = 0; i<dataSet.getLength(); i++){
+            bars[i] = new Bar(dataSet.get(i), barWidth, dataSet.getMax(), i);
         }
 
         setPreferredSize(new Dimension(GUISettings.BAR_DIAGRAM_WIDTH,GUISettings.BAR_DIAGRAM_HEIGHT));        
@@ -38,10 +30,8 @@ public class BarDiagram extends JPanel{
     protected void paintComponent(Graphics g) { //Das am besten alles zu Bar rüber
         super.paintComponent(g);
         Graphics2D g2 = (Graphics2D) g;
-        g2.setStroke(new BasicStroke(1));
         for(Bar b: bars){
-            g2.setColor(b.color);
-            g2.fillRect(b.nwx, b.nwy, b.width, b.height);
+            b.draw(g2);
         }
 
     }
